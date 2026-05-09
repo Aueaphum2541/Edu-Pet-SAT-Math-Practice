@@ -1,0 +1,3354 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduPet | SAT Math Practice</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #637084;
+      --paper: #fbf7ee;
+      --panel: #ffffff;
+      --line: #e2d7c6;
+      --teal: #0f8b7f;
+      --teal-dark: #0a5d57;
+      --coral: #f26b58;
+      --gold: #f2b642;
+      --leaf: #69a85f;
+      --sky: #3f96d1;
+      --violet: #7357c4;
+      --rose: #de5a7b;
+      --pet-theme: #f47b20;
+      --pet-accent: #2d70b8;
+      --danger: #c94848;
+      --success: #25875f;
+      --surface: rgba(255, 255, 255, .82);
+      --surface-strong: rgba(255, 255, 255, .96);
+      --shadow: 0 24px 64px rgba(23, 32, 51, .14);
+      --shadow-soft: 0 12px 34px rgba(23, 32, 51, .09);
+      --shadow-lift: 0 22px 50px rgba(23, 32, 51, .16);
+      --radius: 8px;
+      --nav-h: 68px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    body {
+      position: relative;
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(115deg, rgba(255, 255, 255, .74) 0%, rgba(255, 255, 255, 0) 42%),
+        linear-gradient(145deg, rgba(15, 139, 127, .13) 0 22%, transparent 22% 62%, rgba(63, 150, 209, .12) 62% 100%),
+        linear-gradient(180deg, #f7fafc 0%, #eef5f8 46%, #fbf7ef 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      isolation: isolate;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -18vh -12vw;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    body::before {
+      background:
+        linear-gradient(118deg, transparent 0 16%, rgba(15, 139, 127, .16) 16% 25%, transparent 25% 42%, rgba(242, 107, 88, .12) 42% 51%, transparent 51% 67%, rgba(63, 150, 209, .16) 67% 78%, transparent 78%),
+        linear-gradient(28deg, transparent 0 38%, rgba(115, 87, 196, .10) 38% 47%, transparent 47% 100%);
+      transform: skewY(-8deg);
+      animation: ribbonDrift 18s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .64), rgba(255, 255, 255, .22)),
+        linear-gradient(90deg, rgba(255, 255, 255, .36), transparent 50%, rgba(255, 255, 255, .24));
+      backdrop-filter: blur(1px);
+    }
+
+    ::selection {
+      color: white;
+      background: var(--teal);
+    }
+
+    :focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--sky) 54%, transparent);
+      outline-offset: 3px;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+    }
+
+    .auth-screen,
+    .onboarding-screen,
+    .placement-screen {
+      min-height: 100vh;
+      padding: 28px;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .auth-layout {
+      width: min(1120px, 100%);
+      display: grid;
+      grid-template-columns: minmax(320px, 440px) minmax(320px, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--surface-strong);
+      border: 1px solid rgba(226, 215, 198, .82);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(18px);
+    }
+
+    .auth-panel {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .98), rgba(255, 255, 255, .91)),
+        var(--surface-strong);
+    }
+
+    .brand-row,
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+      background:
+        linear-gradient(135deg, #111827 0%, var(--teal) 35%, var(--sky) 70%, var(--coral));
+      box-shadow: 0 12px 28px rgba(15, 139, 127, .28);
+    }
+
+    .brand-mark,
+    .primary-btn,
+    .difficulty-button,
+    .choice,
+    .pet-card {
+      will-change: transform;
+    }
+
+    .brand-copy h1,
+    .brand-copy h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: 0;
+    }
+
+    .brand-copy p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .auth-title {
+      margin: 12px 0 0;
+      font-size: clamp(1.9rem, 4vw, 3.35rem);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .auth-subtitle {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      padding: 5px;
+      background: #eef2f6;
+      border: 1px solid #dbe3ea;
+      border-radius: var(--radius);
+    }
+
+    .segmented button {
+      min-height: 40px;
+      border-radius: 6px;
+      color: var(--muted);
+      background: transparent;
+      font-weight: 800;
+    }
+
+    .segmented button.active {
+      color: var(--ink);
+      background: white;
+      box-shadow: 0 6px 18px rgba(23, 32, 51, .12);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field label {
+      font-size: .82rem;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 12px;
+      color: var(--ink);
+      background: white;
+      border: 1px solid #d7dee7;
+      border-radius: var(--radius);
+      outline: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75);
+    }
+
+    .textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(15, 139, 127, .14);
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .ghost-btn,
+    .danger-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: 0;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+    }
+
+    .primary-btn {
+      color: white;
+      background: linear-gradient(135deg, #111827, var(--teal) 48%, var(--sky));
+      box-shadow: 0 14px 28px rgba(15, 139, 127, .25);
+    }
+
+    .primary-btn:hover,
+    .secondary-btn:hover,
+    .ghost-btn:hover,
+    .danger-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .secondary-btn {
+      color: var(--ink);
+      background: linear-gradient(180deg, #ffffff, #f4f7fb);
+      border: 1px solid #d9e2eb;
+    }
+
+    .ghost-btn {
+      color: #1f2937;
+      background: rgba(255, 255, 255, .55);
+      border: 1px solid rgba(31, 41, 55, .13);
+    }
+
+    .danger-btn {
+      color: white;
+      background: var(--danger);
+    }
+
+    .auth-preview {
+      position: relative;
+      overflow: hidden;
+      padding: 30px;
+      min-height: 620px;
+      display: grid;
+      align-content: space-between;
+      background:
+        linear-gradient(120deg, rgba(255, 255, 255, .92), rgba(247, 250, 252, .84)),
+        linear-gradient(135deg, rgba(15, 139, 127, .12), transparent 42%, rgba(63, 150, 209, .12)),
+        linear-gradient(180deg, rgba(255, 255, 255, .36), rgba(255, 255, 255, .08));
+    }
+
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .mini-stat {
+      min-height: 92px;
+      padding: 14px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .88);
+      border: 1px solid rgba(217, 226, 235, .9);
+      box-shadow: 0 10px 26px rgba(23, 32, 51, .08);
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1.45rem;
+      line-height: 1;
+    }
+
+    .mini-stat span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: .84rem;
+    }
+
+    .preview-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .preview-pet {
+      align-self: end;
+      justify-self: center;
+      width: min(360px, 100%);
+      filter: drop-shadow(0 28px 22px rgba(24, 33, 47, .18));
+      animation: petFloat 3.8s ease-in-out infinite;
+    }
+
+    .practice-sample {
+      padding: 18px;
+      background: rgba(255, 255, 255, .96);
+      border: 1px solid rgba(217, 226, 235, .9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--teal-dark);
+      font-weight: 900;
+      font-size: .78rem;
+      text-transform: uppercase;
+    }
+
+    .sample-question {
+      margin: 0;
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .sample-options {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .sample-options span {
+      padding: 10px 12px;
+      border: 1px solid #dce4ee;
+      border-radius: 6px;
+      background: #f8fafc;
+      font-weight: 800;
+    }
+
+    .shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: var(--nav-h) 1fr;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: var(--nav-h);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(255, 255, 255, .78);
+      border-bottom: 1px solid rgba(217, 226, 235, .86);
+      box-shadow: 0 8px 24px rgba(23, 32, 51, .06);
+      backdrop-filter: blur(22px) saturate(1.35);
+    }
+
+    .topbar::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(15, 139, 127, .55), rgba(63, 150, 209, .55), transparent);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(241, 245, 249, .76);
+      border: 1px solid rgba(217, 226, 235, .9);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .78);
+    }
+
+    .nav button {
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .nav button.active {
+      color: white;
+      background: linear-gradient(135deg, #111827, #263247);
+      box-shadow: 0 8px 18px rgba(17, 24, 39, .22);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .86);
+      border: 1px solid rgba(217, 226, 235, .9);
+      color: var(--muted);
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 8px 18px rgba(23, 32, 51, .07);
+    }
+
+    .user-pill img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+    }
+
+    .page {
+      width: min(1220px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 44px;
+    }
+
+    .page-header {
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .page-header h2 {
+      margin: 0;
+      font-size: clamp(1.65rem, 3vw, 2.45rem);
+      letter-spacing: 0;
+      line-height: 1.05;
+    }
+
+    .page-header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid.two {
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr);
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid.four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .stat-card,
+    .mode-card,
+    .topic-card,
+    .pet-card,
+    .question-panel,
+    .leader-card,
+    .settings-panel {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .98), rgba(255, 255, 255, .88)),
+        var(--surface);
+      border: 1px solid rgba(217, 226, 235, .86);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(14px);
+    }
+
+    .stat-card::before,
+    .topic-card::before,
+    .mode-card::before,
+    .settings-panel::before,
+    .leader-card::before,
+    .question-panel::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--sky), var(--coral), var(--gold));
+      opacity: .82;
+    }
+
+    .stat-card {
+      padding: 18px;
+      min-height: 112px;
+      display: grid;
+      align-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+
+    .mode-card,
+    .topic-card,
+    .settings-panel,
+    .leader-card,
+    .question-panel {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card:hover,
+    .topic-card:hover,
+    .mode-card:hover,
+    .leader-row:hover,
+    .pet-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-weight: 850;
+      font-size: .86rem;
+    }
+
+    .stat-card strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 1.75rem;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .home-hero {
+      position: relative;
+      min-height: 450px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
+      gap: 24px;
+      align-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(112deg, rgba(255, 255, 255, .97), rgba(248, 250, 252, .9)),
+        linear-gradient(135deg, color-mix(in srgb, var(--pet-theme) 20%, transparent), transparent 46%, color-mix(in srgb, var(--pet-accent) 18%, transparent)),
+        linear-gradient(180deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .06));
+      border: 1px solid color-mix(in srgb, var(--pet-theme) 26%, var(--line));
+      border-radius: var(--radius);
+      box-shadow: 0 28px 90px rgba(23, 32, 51, .18);
+    }
+
+    .home-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(100deg, transparent 0 58%, color-mix(in srgb, var(--pet-accent) 16%, transparent) 58% 72%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .home-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(105deg, transparent 0 35%, rgba(255, 255, 255, .42) 46%, transparent 58%);
+      translate: -70% 0;
+      animation: sheen 7.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .home-hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy h2 {
+      margin: 0;
+      font-size: clamp(2.25rem, 5vw, 4.45rem);
+      line-height: .96;
+      letter-spacing: 0;
+      color: transparent;
+      background:
+        linear-gradient(135deg, #111827, color-mix(in srgb, var(--pet-accent) 72%, #111827), color-mix(in srgb, var(--pet-theme) 78%, #111827));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero-copy p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pet-stage {
+      position: relative;
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--pet-accent) 20%, white), color-mix(in srgb, var(--pet-theme) 18%, white)),
+        linear-gradient(145deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, 0) 58%),
+        #fff;
+      border: 1px solid color-mix(in srgb, var(--pet-theme) 28%, var(--line));
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .74), 0 24px 54px rgba(23, 32, 51, .14);
+    }
+
+    .pet-stage::after {
+      content: "";
+      position: absolute;
+      left: 9%;
+      right: 9%;
+      bottom: 38px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(24, 33, 47, .13);
+      filter: blur(10px);
+    }
+
+    .pet-stage::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 82px;
+      background:
+        linear-gradient(180deg, transparent, color-mix(in srgb, var(--pet-theme) 18%, white));
+    }
+
+    .pet-image {
+      position: relative;
+      z-index: 1;
+      width: min(82%, 310px);
+      max-height: 310px;
+      object-fit: contain;
+      filter: drop-shadow(0 22px 20px rgba(24, 33, 47, .16));
+      animation: petFloat 3.4s ease-in-out infinite;
+    }
+
+    .pet-image.stage-1 {
+      transform: scale(.76);
+    }
+
+    .pet-image.stage-2 {
+      transform: scale(.88);
+    }
+
+    .pet-image.stage-3 {
+      transform: scale(1);
+    }
+
+    .stage-badge {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      z-index: 2;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .86);
+      border: 1px solid rgba(217, 226, 235, .9);
+      font-weight: 900;
+      color: color-mix(in srgb, var(--pet-accent) 78%, var(--ink));
+      box-shadow: 0 8px 18px rgba(23, 32, 51, .08);
+    }
+
+    .progress-block {
+      margin-top: 16px;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-weight: 850;
+      font-size: .88rem;
+    }
+
+    .progress-track {
+      height: 12px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8edf3;
+      border: 1px solid #d8e1ea;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: var(--value, 0%);
+      background:
+        linear-gradient(90deg, var(--teal), var(--pet-accent), var(--pet-theme), var(--gold));
+      border-radius: inherit;
+      transition: width .35s ease;
+    }
+
+    .topic-card,
+    .mode-card,
+    .pet-card,
+    .leader-card,
+    .settings-panel {
+      padding: 18px;
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+
+    .topic-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topic-top strong {
+      font-size: .98rem;
+    }
+
+    .topic-pill,
+    .difficulty-pill,
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 900;
+      background: #eef2f6;
+      color: var(--muted);
+      white-space: nowrap;
+      border: 1px solid rgba(217, 226, 235, .82);
+    }
+
+    .topic-pill {
+      color: var(--topic-color, var(--teal-dark));
+      background: color-mix(in srgb, var(--topic-color, var(--teal)) 12%, white);
+      border: 1px solid color-mix(in srgb, var(--topic-color, var(--teal)) 24%, white);
+    }
+
+    .difficulty-pill.easy {
+      color: #247052;
+      background: #e8f5ed;
+    }
+
+    .difficulty-pill.medium {
+      color: #8a5d0c;
+      background: #fff1cf;
+    }
+
+    .difficulty-pill.hard {
+      color: #a4433d;
+      background: #ffe4df;
+    }
+
+    .difficulty-switch {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .difficulty-switch.hero {
+      margin-top: 18px;
+      max-width: 620px;
+    }
+
+    .difficulty-button {
+      --difficulty-color: var(--teal);
+      position: relative;
+      min-height: 92px;
+      padding: 14px;
+      display: grid;
+      align-content: space-between;
+      gap: 8px;
+      overflow: hidden;
+      text-align: left;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(248, 250, 252, .9)),
+        linear-gradient(135deg, color-mix(in srgb, var(--difficulty-color) 16%, transparent), transparent 58%);
+      border: 1px solid color-mix(in srgb, var(--difficulty-color) 20%, #dce4ee);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 30px rgba(23, 32, 51, .08);
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+
+    .difficulty-button::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: var(--difficulty-color);
+    }
+
+    .difficulty-button::after {
+      content: "";
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--difficulty-color) 28%, white), rgba(255, 255, 255, .72));
+      border: 1px solid color-mix(in srgb, var(--difficulty-color) 24%, white);
+      opacity: .86;
+    }
+
+    .difficulty-button:hover,
+    .difficulty-button.active {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--difficulty-color) 55%, #dce4ee);
+      box-shadow: 0 22px 48px color-mix(in srgb, var(--difficulty-color) 20%, transparent);
+    }
+
+    .difficulty-button.active {
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--difficulty-color) 12%, white), rgba(255, 255, 255, .92));
+    }
+
+    .difficulty-button.easy {
+      --difficulty-color: #24a66a;
+    }
+
+    .difficulty-button.medium {
+      --difficulty-color: #e3a21a;
+    }
+
+    .difficulty-button.hard {
+      --difficulty-color: #d94f45;
+    }
+
+    .difficulty-button strong {
+      font-size: 1.02rem;
+      letter-spacing: 0;
+    }
+
+    .difficulty-button span {
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 850;
+      line-height: 1.35;
+    }
+
+    .practice-command {
+      position: relative;
+      margin-bottom: 16px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: minmax(260px, .8fr) minmax(320px, 1.2fr);
+      gap: 16px;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(135deg, #111827, #172033 46%, #0f8b7f);
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .practice-command::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(105deg, transparent 0 42%, rgba(255, 255, 255, .16) 50%, transparent 58%),
+        linear-gradient(24deg, transparent 0 68%, rgba(242, 182, 66, .18) 68% 78%, transparent 78%);
+      animation: sheen 6.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .practice-command > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .practice-command .kicker,
+    .practice-command p {
+      color: rgba(255, 255, 255, .74);
+    }
+
+    .practice-command h3 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2vw, 2.05rem);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .practice-command .difficulty-button {
+      background: rgba(255, 255, 255, .95);
+    }
+
+    .bar {
+      height: 10px;
+      overflow: hidden;
+      margin-top: 12px;
+      border-radius: 999px;
+      background: #e8edf3;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: var(--value, 0%);
+      border-radius: inherit;
+      background: var(--topic-color, var(--teal));
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .mode-card {
+      display: grid;
+      gap: 14px;
+      min-height: 230px;
+      align-content: space-between;
+      border-width: 2px;
+    }
+
+    .mode-card.active {
+      border-color: var(--teal);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .98), rgba(239, 253, 250, .9));
+      box-shadow: 0 18px 42px rgba(15, 139, 127, .17);
+    }
+
+    .mode-card h3,
+    .settings-panel h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0;
+    }
+
+    .mode-card p,
+    .settings-panel p,
+    .pet-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .question-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .question-panel {
+      padding: 24px;
+      min-height: 520px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .99), rgba(255, 255, 255, .92)),
+        linear-gradient(135deg, rgba(15, 139, 127, .08), transparent 42%, rgba(63, 150, 209, .10)),
+        var(--surface-strong);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .question-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-weight: 950;
+      color: var(--ink);
+      background: #fff7e7;
+      border: 1px solid #f3d7a0;
+      min-height: 32px;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .question-stem {
+      margin: 0;
+      padding: 18px;
+      font-size: clamp(1.18rem, 2vw, 1.55rem);
+      line-height: 1.55;
+      font-weight: 900;
+      white-space: pre-line;
+      background:
+        linear-gradient(180deg, rgba(248, 250, 252, .95), rgba(255, 255, 255, .88));
+      border: 1px solid rgba(217, 226, 235, .9);
+      border-radius: var(--radius);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .86);
+    }
+
+    .choice-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .choice {
+      width: 100%;
+      min-height: 60px;
+      padding: 13px;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #ffffff, #f8fafc);
+      border: 1px solid #dce4ee;
+      border-radius: var(--radius);
+      font-weight: 850;
+      transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease, background .14s ease;
+    }
+
+    .choice:hover {
+      border-color: var(--teal);
+      box-shadow: 0 10px 24px rgba(23, 32, 51, .1);
+      transform: translateY(-1px);
+    }
+
+    .choice.selected {
+      background:
+        linear-gradient(180deg, #effdfa, #e5f7f4);
+      border-color: var(--teal);
+      box-shadow: 0 14px 30px rgba(15, 139, 127, .14);
+    }
+
+    .choice.correct {
+      background: #e7f5ed;
+      border-color: var(--success);
+    }
+
+    .choice.wrong {
+      background: #ffe6e2;
+      border-color: var(--danger);
+    }
+
+    .choice-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(135deg, #111827, #334155);
+      font-weight: 950;
+    }
+
+    .grid-answer {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .feedback {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    .feedback.correct {
+      border-color: rgba(37, 135, 95, .35);
+      background: #edf8f2;
+    }
+
+    .feedback.wrong {
+      border-color: rgba(201, 72, 72, .35);
+      background: #fff0ee;
+    }
+
+    .feedback strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.03rem;
+    }
+
+    .side-panel {
+      display: grid;
+      gap: 16px;
+    }
+
+    .practice-pet {
+      padding: 16px;
+      min-height: 270px;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--pet-accent) 14%, white), color-mix(in srgb, var(--pet-theme) 12%, white)),
+        white;
+      border: 1px solid color-mix(in srgb, var(--pet-theme) 24%, #dce4ee);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .practice-pet img {
+      width: min(230px, 88%);
+      max-height: 220px;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 18px rgba(24, 33, 47, .15));
+      animation: petPulse 2.2s ease-in-out infinite;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pet-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .pet-family-gallery {
+      align-content: start;
+    }
+
+    .pet-card {
+      min-height: 238px;
+      display: grid;
+      gap: 10px;
+      align-content: space-between;
+      text-align: left;
+      border-width: 2px;
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, .98), color-mix(in srgb, var(--pet-theme, var(--teal)) 10%, white)),
+        linear-gradient(145deg, color-mix(in srgb, var(--pet-accent, var(--sky)) 12%, transparent), transparent 56%);
+    }
+
+    .pet-card.active {
+      border-color: var(--pet-theme, var(--teal));
+      background:
+        linear-gradient(160deg, color-mix(in srgb, var(--pet-theme, var(--teal)) 16%, white), color-mix(in srgb, var(--pet-accent, var(--sky)) 11%, white)),
+        white;
+      box-shadow: 0 16px 36px color-mix(in srgb, var(--pet-theme, var(--teal)) 20%, transparent);
+    }
+
+    .pet-card img {
+      width: 100%;
+      height: 118px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 12px rgba(24, 33, 47, .12));
+    }
+
+    .pet-card strong {
+      display: block;
+      font-size: .95rem;
+    }
+
+    .evolution-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: end;
+      gap: 6px;
+      min-height: 128px;
+      padding: 10px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .78);
+      border: 1px solid color-mix(in srgb, var(--pet-theme, var(--teal)) 22%, #dce4ee);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+    }
+
+    .evolution-strip img {
+      width: 100%;
+      height: 108px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 10px rgba(24, 33, 47, .13));
+    }
+
+    .evolution-strip img:nth-child(1) {
+      transform: scale(.72);
+    }
+
+    .evolution-strip img:nth-child(2) {
+      transform: scale(.88);
+    }
+
+    .evolution-strip img:nth-child(3) {
+      transform: scale(1.03);
+    }
+
+    .evolution-road {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .evolution-step {
+      min-height: 106px;
+      padding: 10px;
+      display: grid;
+      place-items: center;
+      gap: 6px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .76);
+      border: 1px solid #dce4ee;
+      color: var(--muted);
+      font-weight: 900;
+    }
+
+    .evolution-step.active,
+    .evolution-step.unlocked {
+      color: var(--ink);
+      border-color: color-mix(in srgb, var(--pet-theme, var(--teal)) 38%, #dce4ee);
+      background: color-mix(in srgb, var(--pet-theme, var(--teal)) 10%, white);
+    }
+
+    .evolution-step img {
+      width: 100%;
+      height: 68px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 8px rgba(24, 33, 47, .12));
+    }
+
+    .evolution-step small {
+      color: var(--muted);
+      font-weight: 850;
+      font-size: .72rem;
+    }
+
+    .leader-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .leader-row {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 10px;
+      border: 1px solid #dce4ee;
+      border-radius: var(--radius);
+      background: #f8fafc;
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+
+    .rank {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(135deg, #111827, #334155);
+      font-weight: 950;
+    }
+
+    .leader-row strong,
+    .leader-row span {
+      display: block;
+    }
+
+    .leader-row span {
+      color: var(--muted);
+      font-size: .84rem;
+      margin-top: 2px;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, .8fr);
+      gap: 16px;
+    }
+
+    .notice {
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: #fff7e7;
+      border: 1px solid #f3d7a0;
+      color: #664810;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .empty {
+      padding: 22px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, .82);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      text-align: center;
+      line-height: 1.55;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      max-width: min(420px, calc(100% - 36px));
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      color: white;
+      background: linear-gradient(135deg, #111827, #263247);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+      font-weight: 850;
+      line-height: 1.45;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hide-mobile {
+      display: inline-flex;
+    }
+
+    @keyframes petFloat {
+      0%, 100% {
+        translate: 0 0;
+      }
+      50% {
+        translate: 0 -12px;
+      }
+    }
+
+    @keyframes ribbonDrift {
+      0% {
+        transform: translate3d(-2%, -1%, 0) skewY(-8deg);
+      }
+      100% {
+        transform: translate3d(2%, 1%, 0) skewY(-8deg);
+      }
+    }
+
+    @keyframes sheen {
+      0%, 46% {
+        translate: -72% 0;
+        opacity: 0;
+      }
+      58% {
+        opacity: .95;
+      }
+      100% {
+        translate: 72% 0;
+        opacity: 0;
+      }
+    }
+
+    @keyframes petPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.035);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .auth-layout,
+      .grid.two,
+      .question-layout,
+      .settings-grid,
+      .practice-command,
+      .home-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-preview {
+        min-height: auto;
+      }
+
+      .preview-stage {
+        grid-template-columns: 1fr;
+      }
+
+      .grid.three,
+      .grid.four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .topbar {
+        align-items: stretch;
+        height: auto;
+        min-height: var(--nav-h);
+        flex-wrap: wrap;
+        padding: 10px 14px;
+      }
+
+      .nav {
+        order: 3;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .auth-screen,
+      .onboarding-screen,
+      .placement-screen {
+        padding: 14px;
+      }
+
+      .page {
+        width: min(100% - 22px, 1220px);
+        padding-top: 16px;
+      }
+
+      .grid.three,
+      .grid.four,
+      .mode-grid,
+      .difficulty-switch {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-brand .brand-copy p,
+      .hide-mobile,
+      .user-pill span {
+        display: none;
+      }
+
+      .question-panel {
+        padding: 15px;
+      }
+
+      .grid-answer {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "edupet_static_mvp_v1";
+    const LETTERS = ["A", "B", "C", "D"];
+    const DIFFICULTIES = ["easy", "medium", "hard"];
+    const DIFFICULTY_LABELS = {
+      easy: "Easy",
+      medium: "Medium",
+      hard: "Hard"
+    };
+    const SCORE_BY_DIFFICULTY = {
+      easy: 3,
+      medium: 6,
+      hard: 10
+    };
+    const TOPICS = [
+      { id: "algebra", name: "Algebra", color: "#177e76" },
+      { id: "advanced", name: "Advanced Math", color: "#6957b8" },
+      { id: "data", name: "Problem Solving & Data", color: "#c97820" },
+      { id: "geometry", name: "Geometry & Trig", color: "#4d91c8" }
+    ];
+    const PET_FAMILIES = [
+      {
+        id: "fox",
+        name: "Fox",
+        role: "Algebra Scout",
+        theme: "#f47b20",
+        accent: "#2d70b8",
+        forms: [
+          { level: 1, title: "Kid", name: "Fox Cub", src: "assets/pets/IMG_8171.png" },
+          { level: 2, title: "Grown", name: "Fox Scholar", src: "assets/pets/IMG_8172.png" },
+          { level: 3, title: "Prime", name: "Fox Sage", src: "assets/pets/IMG_8173.png" }
+        ]
+      },
+      {
+        id: "rabbit",
+        name: "Rabbit",
+        role: "Function Mage",
+        theme: "#d2874d",
+        accent: "#6957b8",
+        forms: [
+          { level: 1, title: "Kid", name: "Basket Bunny", src: "assets/pets/IMG_8183.png" },
+          { level: 2, title: "Grown", name: "School Hare", src: "assets/pets/IMG_8184.png" },
+          { level: 3, title: "Prime", name: "Arcane Hare", src: "assets/pets/IMG_8185.png" }
+        ]
+      },
+      {
+        id: "guinea",
+        name: "Guinea",
+        role: "Data Analyst",
+        theme: "#b56d42",
+        accent: "#1f6f8b",
+        forms: [
+          { level: 1, title: "Kid", name: "Chubby Guinea", src: "assets/pets/IMG_8174.png" },
+          { level: 2, title: "Grown", name: "Student Guinea", src: "assets/pets/IMG_8175.png" },
+          { level: 3, title: "Prime", name: "Cyber Guinea", src: "assets/pets/IMG_8176.png" }
+        ]
+      },
+      {
+        id: "blue",
+        name: "Blue Buddy",
+        role: "Geometry Pal",
+        theme: "#43a6d6",
+        accent: "#7357c4",
+        forms: [
+          { level: 1, title: "Kid", name: "Blue Buddy", src: "assets/pets/IMG_8180.png" },
+          { level: 2, title: "Grown", name: "Explorer Sprite", src: "assets/pets/IMG_8181.png" },
+          { level: 3, title: "Prime", name: "Star Wizard", src: "assets/pets/IMG_8182.png" }
+        ]
+      }
+    ];
+    const STAGES = [
+      { level: 1, name: "Kid", min: 0, max: 149 },
+      { level: 2, name: "Grown", min: 150, max: 399 },
+      { level: 3, name: "Prime", min: 400, max: Infinity }
+    ];
+
+    const ProblemFactory = (() => {
+      function fmt(value) {
+        if (typeof value === "number") {
+          const rounded = Math.round(value * 10000) / 10000;
+          return Number.isInteger(rounded) ? String(rounded) : String(rounded).replace(/0+$/, "").replace(/\.$/, "");
+        }
+        return String(value);
+      }
+
+      function unique(values) {
+        return Array.from(new Set(values.map(fmt))).slice(0, 4);
+      }
+
+      function optionSet(correct, distractors) {
+        const base = unique([correct].concat(distractors));
+        let seed = Number(String(correct).replace(/[^\d.-]/g, "")) || 7;
+        while (base.length < 4) {
+          seed += 2;
+          base.push(fmt(seed));
+        }
+        const ordered = base
+          .map((value, index) => ({ value, sort: ((index + 1) * 17 + seed) % 37 }))
+          .sort((a, b) => a.sort - b.sort)
+          .map((item, index) => ({ label: LETTERS[index], text: item.value, value: item.value }));
+        return ordered;
+      }
+
+      function makeMC(id, topic, difficulty, stem, correct, distractors, explanation) {
+        return {
+          id,
+          topic,
+          difficulty,
+          type: "mc",
+          stem,
+          choices: optionSet(correct, distractors),
+          answer: fmt(correct),
+          explanation
+        };
+      }
+
+      function makeGrid(id, topic, difficulty, stem, correct, explanation) {
+        return {
+          id,
+          topic,
+          difficulty,
+          type: "grid",
+          stem,
+          answer: fmt(correct),
+          explanation
+        };
+      }
+
+      function buildAlgebra() {
+        const out = [];
+        for (let i = 1; i <= 7; i += 1) {
+          const a = i + 2;
+          const b = 2 * i + 1;
+          const x = i + 3;
+          const c = a * x + b;
+          out.push(makeMC(
+            `alg-e-linear-${i}`,
+            "algebra",
+            "easy",
+            `Solve for x: ${a}x + ${b} = ${c}`,
+            x,
+            [x - 1, x + 1, x + 3],
+            `Subtract ${b} from both sides to get ${a}x = ${a * x}. Divide by ${a}, so x = ${x}.`
+          ));
+        }
+        for (let i = 1; i <= 7; i += 1) {
+          const m = i + 1;
+          const b = 3 - i;
+          const x = i + 2;
+          const y = m * x + b;
+          out.push(makeGrid(
+            `alg-m-function-${i}`,
+            "algebra",
+            "medium",
+            `The function f is defined by f(x) = ${m}x ${b >= 0 ? "+" : "-"} ${Math.abs(b)}. What is f(${x})?`,
+            y,
+            `Substitute ${x} for x: f(${x}) = ${m}(${x}) ${b >= 0 ? "+" : "-"} ${Math.abs(b)} = ${y}.`
+          ));
+        }
+        for (let i = 1; i <= 7; i += 1) {
+          const x = i + 1;
+          const y = i + 4;
+          const a = i + 2;
+          const b = i + 3;
+          const s1 = a * x + b * y;
+          const s2 = x + y;
+          out.push(makeMC(
+            `alg-h-system-${i}`,
+            "algebra",
+            "hard",
+            `If ${a}x + ${b}y = ${s1} and x + y = ${s2}, what is y?`,
+            y,
+            [y - 2, y - 1, y + 2],
+            `From x + y = ${s2}, x = ${s2} - y. Substitute to solve ${a}(${s2} - y) + ${b}y = ${s1}, which gives y = ${y}.`
+          ));
+        }
+        return out;
+      }
+
+      function buildAdvanced() {
+        const out = [];
+        for (let i = 1; i <= 7; i += 1) {
+          const r1 = i;
+          const r2 = i + 3;
+          const sum = r1 + r2;
+          const product = r1 * r2;
+          out.push(makeMC(
+            `adv-e-roots-${i}`,
+            "advanced",
+            "easy",
+            `The equation x^2 - ${sum}x + ${product} = 0 has solutions r and s. What is r + s?`,
+            sum,
+            [product, sum - 2, sum + 2],
+            `For x^2 - bx + c = 0, the sum of the roots is b. Here the sum is ${sum}.`
+          ));
+        }
+        for (let i = 1; i <= 7; i += 1) {
+          const a = i + 1;
+          const n = i + 2;
+          const value = a * Math.pow(2, n);
+          out.push(makeGrid(
+            `adv-m-exp-${i}`,
+            "advanced",
+            "medium",
+            `If ${a}(2^x) = ${value}, what is the value of x?`,
+            n,
+            `Divide both sides by ${a} to get 2^x = ${Math.pow(2, n)}. Therefore x = ${n}.`
+          ));
+        }
+        for (let i = 1; i <= 7; i += 1) {
+          const h = i + 1;
+          const k = 2 * i - 1;
+          const x = h + 3;
+          const y = Math.pow(x - h, 2) + k;
+          out.push(makeMC(
+            `adv-h-vertex-${i}`,
+            "advanced",
+            "hard",
+            `For g(x) = (x - ${h})^2 + ${k}, what is g(${x})?`,
+            y,
+            [y - 3, y + 2, k],
+            `Compute (${x} - ${h})^2 + ${k} = ${x - h}^2 + ${k} = ${y}.`
+          ));
+        }
+        return out;
+      }
+
+      function buildData() {
+        const out = [];
+        for (let i = 1; i <= 7; i += 1) {
+          const base = 40 + i * 10;
+          const pct = 10 + i * 5;
+          const ans = base * pct / 100;
+          out.push(makeMC(
+            `data-e-percent-${i}`,
+            "data",
+            "easy",
+            `${pct}% of ${base} is equal to what number?`,
+            ans,
+            [ans + 5, ans - 2, base - ans],
+            `${pct}% means ${pct}/100. Multiply ${base} by ${pct}/100 to get ${fmt(ans)}.`
+          ));
+        }
+        for (let i = 1; i <= 7; i += 1) {
+          const a = 3 + i;
+          const b = 5 + i;
+          const scale = 2 + i;
+          const total = (a + b) * scale;
+          const groupA = a * scale;
+          out.push(makeGrid(
+            `data-m-ratio-${i}`,
+            "data",
+            "medium",
+            `A club has red and blue notebooks in the ratio ${a}:${b}. If there are ${total} notebooks, how many are red?`,
+            groupA,
+            `The total number of ratio parts is ${a + b}. Each part equals ${scale}, so red notebooks = ${a} x ${scale} = ${groupA}.`
+          ));
+        }
+        for (let i = 1; i <= 7; i += 1) {
+          const oldAvg = 60 + i;
+          const oldN = 4 + i;
+          const newScore = 80 + i;
+          const newAvg = (oldAvg * oldN + newScore) / (oldN + 1);
+          out.push(makeMC(
+            `data-h-average-${i}`,
+            "data",
+            "hard",
+            `A data set of ${oldN} values has mean ${oldAvg}. After adding ${newScore}, what is the new mean?`,
+            newAvg,
+            [newAvg + 1, newAvg - 1, oldAvg + 2],
+            `The original total is ${oldAvg} x ${oldN} = ${oldAvg * oldN}. The new total is ${oldAvg * oldN + newScore}, divided by ${oldN + 1}, giving ${fmt(newAvg)}.`
+          ));
+        }
+        return out;
+      }
+
+      function buildGeometry() {
+        const out = [];
+        for (let i = 1; i <= 7; i += 1) {
+          const base = i + 5;
+          const height = i + 3;
+          const area = base * height / 2;
+          out.push(makeMC(
+            `geo-e-triangle-${i}`,
+            "geometry",
+            "easy",
+            `A triangle has base ${base} and height ${height}. What is its area?`,
+            area,
+            [area + 4, base * height, area - 2],
+            `Triangle area is (1/2)bh. So area = (1/2)(${base})(${height}) = ${fmt(area)}.`
+          ));
+        }
+        for (let i = 1; i <= 7; i += 1) {
+          const a = i + 3;
+          const b = i + 4;
+          const c2 = a * a + b * b;
+          out.push(makeGrid(
+            `geo-m-right-${i}`,
+            "geometry",
+            "medium",
+            `A right triangle has legs ${a} and ${b}. What is the square of the hypotenuse?`,
+            c2,
+            `By the Pythagorean theorem, c^2 = ${a}^2 + ${b}^2 = ${c2}.`
+          ));
+        }
+        for (let i = 1; i <= 7; i += 1) {
+          const sideSmall = i + 2;
+          const sideLarge = sideSmall * 3;
+          const perimeterSmall = sideSmall * 4;
+          const perimeterLarge = perimeterSmall * 3;
+          out.push(makeMC(
+            `geo-h-similar-${i}`,
+            "geometry",
+            "hard",
+            `Two similar squares have side lengths ${sideSmall} and ${sideLarge}. If the smaller square has perimeter ${perimeterSmall}, what is the larger perimeter?`,
+            perimeterLarge,
+            [perimeterLarge / 2, perimeterLarge + 4, perimeterSmall + sideLarge],
+            `The scale factor is ${sideLarge}/${sideSmall} = 3. Perimeters scale by the same factor, so ${perimeterSmall} x 3 = ${perimeterLarge}.`
+          ));
+        }
+        return out;
+      }
+
+      function build() {
+        return [
+          ...buildAlgebra(),
+          ...buildAdvanced(),
+          ...buildData(),
+          ...buildGeometry()
+        ];
+      }
+
+      function makeContextPack(context) {
+        const weak = context.weakTopic || "algebra";
+        const difficulty = context.currentDifficulty || "medium";
+        const seed = Date.now() % 997;
+        const pack = [];
+        for (let i = 0; i < 8; i += 1) {
+          const n = (seed + i * 7) % 13 + 2;
+          const id = `local-ai-${weak}-${difficulty}-${seed}-${i}`;
+          if (weak === "algebra") {
+            const x = n + i;
+            const a = (i % 4) + 2;
+            const b = n + 3;
+            pack.push(makeMC(id, weak, difficulty, `Generated set: solve ${a}x + ${b} = ${a * x + b}.`, x, [x - 1, x + 2, x + 4], `Subtract ${b}, then divide by ${a}. The answer is ${x}.`));
+          } else if (weak === "advanced") {
+            const h = n;
+            const input = h + 2 + (i % 3);
+            const value = Math.pow(input - h, 2) + i + 1;
+            pack.push(makeGrid(id, weak, difficulty, `Generated set: for f(x) = (x - ${h})^2 + ${i + 1}, find f(${input}).`, value, `Substitute ${input}: (${input} - ${h})^2 + ${i + 1} = ${value}.`));
+          } else if (weak === "data") {
+            const pct = 15 + i * 5;
+            const base = 80 + n * 4;
+            const ans = base * pct / 100;
+            pack.push(makeMC(id, weak, difficulty, `Generated set: ${pct}% of ${base} is what value?`, ans, [ans + 5, ans - 5, base - ans], `Convert the percent to a decimal and multiply: ${base} x ${pct / 100} = ${fmt(ans)}.`));
+          } else {
+            const base = n + 4;
+            const height = n + 1;
+            const area = base * height / 2;
+            pack.push(makeGrid(id, weak, difficulty, `Generated set: a triangle has base ${base} and height ${height}. Find the area.`, area, `Use (1/2)bh = (1/2)(${base})(${height}) = ${fmt(area)}.`));
+          }
+        }
+        return pack;
+      }
+
+      function normalizeExternal(items) {
+        if (!Array.isArray(items)) return [];
+        return items.map((item, index) => {
+          const topic = TOPICS.some((t) => t.id === item.topic) ? item.topic : "algebra";
+          const difficulty = DIFFICULTIES.includes(item.difficulty) ? item.difficulty : "medium";
+          const type = item.type === "grid" ? "grid" : "mc";
+          const id = `mcp-${Date.now()}-${index}`;
+          const stem = String(item.stem || item.question || "Solve the problem.");
+          const answer = fmt(item.answer || item.correctAnswer || "");
+          const explanation = String(item.explanation || "Review the relevant concept and recompute carefully.");
+          if (type === "grid") {
+            return { id, topic, difficulty, type, stem, answer, explanation };
+          }
+          const rawChoices = Array.isArray(item.choices) ? item.choices : [answer, "0", "1", "2"];
+          return {
+            id,
+            topic,
+            difficulty,
+            type: "mc",
+            stem,
+            answer,
+            explanation,
+            choices: optionSet(answer, rawChoices.filter((choice) => fmt(choice) !== answer))
+          };
+        }).filter((item) => item.answer !== "");
+      }
+
+      return { build, makeContextPack, normalizeExternal };
+    })();
+
+    const BUILTIN_PROBLEMS = ProblemFactory.build();
+
+    let state = normalizeState(loadState());
+    let ui = {
+      screen: state.user ? (state.onboarded ? "shell" : "onboarding") : "auth",
+      tab: "home",
+      authMode: "login",
+      selectedPetId: state.pet.id,
+      petNameDraft: state.pet.name,
+      answerDraft: "",
+      selectedChoice: "",
+      currentQuestion: null,
+      feedback: null,
+      timerStartedAt: null,
+      generating: false,
+      importDraft: "",
+      llmEndpointDraft: state.settings.llmEndpoint,
+      duoNameDraft: state.duo.partnerName,
+      placementIndex: state.placement.answered
+    };
+
+    function defaultTopicStats() {
+      return TOPICS.reduce((acc, topic) => {
+        acc[topic.id] = { attempted: 0, correct: 0, score: 0, time: 0 };
+        return acc;
+      }, {});
+    }
+
+    function defaultState() {
+      return {
+        user: null,
+        onboarded: false,
+        placement: { done: false, answered: 0, correct: 0 },
+        pet: { id: "fox", name: "Nova" },
+        mode: "solo",
+        duo: {
+          code: makeDuoCode(),
+          partnerName: "Mina",
+          partnerScore: 0,
+          teamScore: 0,
+          lastEvent: "Ready"
+        },
+        progress: {
+          score: 0,
+          streakDays: 0,
+          lastPracticeDate: "",
+          totalAnswered: 0,
+          totalCorrect: 0,
+          correctRun: 0,
+          wrongRun: 0,
+          currentDifficulty: "easy",
+          difficultyMode: "easy",
+          dailyCount: 0,
+          dailyDate: "",
+          topicStats: defaultTopicStats()
+        },
+        generatedProblems: [],
+        attempts: [],
+        settings: {
+          llmEndpoint: "",
+          llmEnabled: false
+        }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        return mergeDeep(base, parsed);
+      } catch (error) {
+        console.warn(error);
+        return defaultState();
+      }
+    }
+
+    function mergeDeep(base, patch) {
+      const out = Array.isArray(base) ? base.slice() : { ...base };
+      Object.keys(patch || {}).forEach((key) => {
+        if (patch[key] && typeof patch[key] === "object" && !Array.isArray(patch[key]) && base[key]) {
+          out[key] = mergeDeep(base[key], patch[key]);
+        } else {
+          out[key] = patch[key];
+        }
+      });
+      return out;
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function makeDuoCode() {
+      return `EDU-${Math.floor(1000 + Math.random() * 9000)}`;
+    }
+
+    function isSecretLike(value) {
+      return /^sk-[A-Za-z0-9_-]+/.test(String(value || "").trim());
+    }
+
+    function isValidEndpoint(value) {
+      const endpoint = String(value || "").trim();
+      if (!endpoint) return true;
+      if (isSecretLike(endpoint)) return false;
+      if (endpoint.startsWith("/")) return true;
+      try {
+        const url = new URL(endpoint);
+        return url.protocol === "http:" || url.protocol === "https:";
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function saveBridgeEndpointFromDraft() {
+      const endpoint = ui.llmEndpointDraft.trim();
+      if (isSecretLike(endpoint)) {
+        ui.llmEndpointDraft = "";
+        state.settings.llmEndpoint = "";
+        state.settings.llmEnabled = false;
+        saveState();
+        showToast("ช่องนี้ต้องใส่ URL ของ backend ไม่ใช่ API key");
+        render();
+        return false;
+      }
+      if (!isValidEndpoint(endpoint)) {
+        showToast("Endpoint ต้องเป็น URL เช่น http://localhost:8787/api/problem-pack");
+        return false;
+      }
+      state.settings.llmEndpoint = endpoint;
+      state.settings.llmEnabled = Boolean(endpoint);
+      saveState();
+      return true;
+    }
+
+    function normalizeState(nextState) {
+      nextState.pet = nextState.pet || { id: "fox", name: "Nova" };
+      nextState.pet.id = petFamilyById(nextState.pet.id).id;
+      if (isSecretLike(nextState.settings?.llmEndpoint)) {
+        nextState.settings.llmEndpoint = "";
+        nextState.settings.llmEnabled = false;
+      }
+      if (!DIFFICULTIES.includes(nextState.progress?.currentDifficulty)) {
+        nextState.progress.currentDifficulty = "easy";
+      }
+      if (!DIFFICULTIES.includes(nextState.progress?.difficultyMode)) {
+        nextState.progress.difficultyMode = nextState.progress.currentDifficulty;
+      }
+      return nextState;
+    }
+
+    function petFamilyById(id) {
+      const legacyMap = {
+        IMG_8171: "fox",
+        IMG_8172: "fox",
+        IMG_8173: "fox",
+        IMG_8183: "rabbit",
+        IMG_8184: "rabbit",
+        IMG_8185: "rabbit",
+        IMG_8174: "guinea",
+        IMG_8175: "guinea",
+        IMG_8176: "guinea",
+        IMG_8180: "blue",
+        IMG_8181: "blue",
+        IMG_8182: "blue"
+      };
+      const familyId = legacyMap[id] || id;
+      return PET_FAMILIES.find((family) => family.id === familyId) || PET_FAMILIES[0];
+    }
+
+    function petFormForScore(score = state.progress.score, familyId = state.pet.id) {
+      const family = petFamilyById(familyId);
+      const stage = stageForScore(score);
+      const form = family.forms.find((item) => item.level === stage.level) || family.forms[0];
+      return { family, stage, form };
+    }
+
+    function stageRangeLabel(level) {
+      const stage = STAGES.find((item) => item.level === level) || STAGES[0];
+      return stage.max === Infinity ? `${stage.min}+ pts` : `${stage.min}-${stage.max} pts`;
+    }
+
+    function topicById(id) {
+      return TOPICS.find((topic) => topic.id === id) || TOPICS[0];
+    }
+
+    function stageForScore(score) {
+      return STAGES.find((stage) => score >= stage.min && score <= stage.max) || STAGES[STAGES.length - 1];
+    }
+
+    function nextStageInfo(score) {
+      const current = stageForScore(score);
+      const next = STAGES.find((stage) => stage.level === current.level + 1);
+      if (!next) return { current, next: null, percent: 100, remaining: 0 };
+      const span = next.min - current.min;
+      const done = Math.max(0, score - current.min);
+      return {
+        current,
+        next,
+        percent: Math.min(100, Math.round((done / span) * 100)),
+        remaining: Math.max(0, next.min - score)
+      };
+    }
+
+    function escapeHTML(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function pct(correct, attempted) {
+      if (!attempted) return 0;
+      return Math.round((correct / attempted) * 100);
+    }
+
+    function formatSeconds(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function todayKey() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function updateDailyPractice() {
+      const today = todayKey();
+      if (state.progress.dailyDate !== today) {
+        state.progress.dailyDate = today;
+        state.progress.dailyCount = 0;
+      }
+    }
+
+    function updateStreak() {
+      const today = todayKey();
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      if (state.progress.lastPracticeDate === today) return;
+      if (state.progress.lastPracticeDate === yesterday) {
+        state.progress.streakDays += 1;
+      } else {
+        state.progress.streakDays = 1;
+      }
+      state.progress.lastPracticeDate = today;
+      if (state.progress.streakDays > 0 && state.progress.streakDays % 7 === 0) {
+        state.progress.score += 20;
+        showToast("Streak Bonus +20 คะแนน");
+      }
+    }
+
+    function allProblems() {
+      return BUILTIN_PROBLEMS.concat(state.generatedProblems || []);
+    }
+
+    function weakTopic() {
+      let selected = TOPICS[0].id;
+      let lowest = Infinity;
+      TOPICS.forEach((topic) => {
+        const stat = state.progress.topicStats[topic.id] || { attempted: 0, correct: 0 };
+        const accuracy = stat.attempted ? stat.correct / stat.attempted : .5;
+        const score = stat.attempted < 3 ? accuracy - .2 : accuracy;
+        if (score < lowest) {
+          lowest = score;
+          selected = topic.id;
+        }
+      });
+      return selected;
+    }
+
+    function activeDifficulty() {
+      return DIFFICULTIES.includes(state.progress.difficultyMode)
+        ? state.progress.difficultyMode
+        : state.progress.currentDifficulty;
+    }
+
+    function weightedTopicPick() {
+      const weights = TOPICS.map((topic) => {
+        const stat = state.progress.topicStats[topic.id] || { attempted: 0, correct: 0 };
+        const accuracy = stat.attempted ? stat.correct / stat.attempted : .5;
+        return {
+          id: topic.id,
+          weight: accuracy < .6 ? 4 : 2
+        };
+      });
+      const total = weights.reduce((sum, item) => sum + item.weight, 0);
+      let roll = Math.random() * total;
+      for (const item of weights) {
+        roll -= item.weight;
+        if (roll <= 0) return item.id;
+      }
+      return weights[0].id;
+    }
+
+    function pickQuestion(options = {}) {
+      const topic = options.topic || weightedTopicPick();
+      const difficulty = options.difficulty || activeDifficulty();
+      const recent = new Set(state.attempts.slice(-12).map((attempt) => attempt.id));
+      let pool = allProblems().filter((problem) => problem.topic === topic && problem.difficulty === difficulty && !recent.has(problem.id));
+      if (!pool.length) {
+        pool = allProblems().filter((problem) => problem.topic === topic && problem.difficulty === difficulty);
+      }
+      if (!pool.length) {
+        pool = allProblems().filter((problem) => problem.topic === topic);
+      }
+      if (!pool.length) {
+        pool = allProblems();
+      }
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function startQuestion(options = {}) {
+      ui.currentQuestion = pickQuestion(options);
+      ui.answerDraft = "";
+      ui.selectedChoice = "";
+      ui.feedback = null;
+      ui.timerStartedAt = Date.now();
+      render();
+    }
+
+    function normalizeGridAnswer(value) {
+      const text = String(value).trim();
+      if (!/^\d{1,4}(\.\d{1,4})?$/.test(text)) {
+        return { valid: false, value: NaN };
+      }
+      return { valid: true, value: Number(text) };
+    }
+
+    function gradeQuestion(question, answer) {
+      if (!answer) {
+        return { correct: false, empty: true, message: "ยังไม่ได้ตอบ" };
+      }
+      if (question.type === "grid") {
+        const user = normalizeGridAnswer(answer);
+        const expected = Number(question.answer);
+        if (!user.valid || Number.isNaN(expected)) {
+          return { correct: false, message: "คำตอบแบบเติมต้องเป็นตัวเลข 0-9999 และทศนิยมไม่เกิน 4 ตำแหน่ง" };
+        }
+        return { correct: Math.abs(user.value - expected) <= .0001, message: "" };
+      }
+      return { correct: String(answer) === String(question.answer), message: "" };
+    }
+
+    function submitCurrentAnswer() {
+      const question = ui.currentQuestion;
+      if (!question || ui.feedback) return;
+      const answer = question.type === "mc" ? ui.selectedChoice : ui.answerDraft;
+      const result = gradeQuestion(question, answer);
+      if (!answer) {
+        showToast("เลือกหรือกรอกคำตอบก่อนส่ง");
+        return;
+      }
+      const elapsed = Math.max(1, Math.round((Date.now() - ui.timerStartedAt) / 1000));
+      const earned = result.correct ? SCORE_BY_DIFFICULTY[question.difficulty] : 0;
+      ui.feedback = {
+        correct: result.correct,
+        empty: result.empty,
+        message: result.message,
+        elapsed,
+        earned
+      };
+      recordAttempt(question, answer, result.correct, elapsed, earned);
+      saveState();
+      render();
+    }
+
+    function recordAttempt(question, answer, correct, elapsed, earned) {
+      updateDailyPractice();
+      updateStreak();
+      state.progress.dailyCount += 1;
+      state.progress.totalAnswered += 1;
+      if (correct) {
+        state.progress.totalCorrect += 1;
+        state.progress.correctRun += 1;
+        state.progress.wrongRun = 0;
+        state.progress.score += earned;
+      } else {
+        state.progress.wrongRun += 1;
+        state.progress.correctRun = 0;
+      }
+
+      const stat = state.progress.topicStats[question.topic] || { attempted: 0, correct: 0, score: 0, time: 0 };
+      stat.attempted += 1;
+      if (correct) stat.correct += 1;
+      stat.score += earned;
+      stat.time += elapsed;
+      state.progress.topicStats[question.topic] = stat;
+
+      state.attempts.push({
+        id: question.id,
+        topic: question.topic,
+        difficulty: question.difficulty,
+        correct,
+        answer: String(answer),
+        expected: question.answer,
+        elapsed,
+        earned,
+        at: new Date().toISOString()
+      });
+      state.attempts = state.attempts.slice(-80);
+
+      if (state.mode === "duo") {
+        simulateDuoPartner(correct, earned);
+      }
+
+      if (!state.placement.done) {
+        state.placement.answered += 1;
+        if (correct) state.placement.correct += 1;
+        ui.placementIndex = state.placement.answered;
+      } else {
+        adaptDifficulty();
+      }
+    }
+
+    function adaptDifficulty() {
+      if (DIFFICULTIES.includes(state.progress.difficultyMode)) return;
+      const currentIndex = DIFFICULTIES.indexOf(state.progress.currentDifficulty);
+      if (state.progress.correctRun >= 3 && currentIndex < DIFFICULTIES.length - 1) {
+        state.progress.currentDifficulty = DIFFICULTIES[currentIndex + 1];
+        state.progress.correctRun = 0;
+        showToast(`Adaptive Difficulty: เพิ่มเป็น ${DIFFICULTY_LABELS[state.progress.currentDifficulty]}`);
+      }
+      if (state.progress.wrongRun >= 2 && currentIndex > 0) {
+        state.progress.currentDifficulty = DIFFICULTIES[currentIndex - 1];
+        state.progress.wrongRun = 0;
+        showToast(`Adaptive Difficulty: ลดเป็น ${DIFFICULTY_LABELS[state.progress.currentDifficulty]}`);
+      }
+    }
+
+    function finishPlacementIfReady() {
+      if (state.placement.done || state.placement.answered < 5) return false;
+      const correct = state.placement.correct;
+      state.placement.done = true;
+      state.onboarded = true;
+      state.progress.currentDifficulty = correct >= 4 ? "medium" : "easy";
+      state.progress.difficultyMode = state.progress.currentDifficulty;
+      saveState();
+      ui.screen = "shell";
+      ui.tab = "home";
+      ui.currentQuestion = null;
+      ui.feedback = null;
+      showToast(`Placement เสร็จแล้ว: เริ่มที่ระดับ ${DIFFICULTY_LABELS[state.progress.currentDifficulty]}`);
+      render();
+      return true;
+    }
+
+    function nextQuestion() {
+      if (!state.placement.done) {
+        if (finishPlacementIfReady()) return;
+        startQuestion({ difficulty: state.placement.answered >= 3 ? "medium" : "easy", topic: TOPICS[state.placement.answered % TOPICS.length].id });
+        return;
+      }
+      startQuestion();
+    }
+
+    function simulateDuoPartner(userCorrect, earned) {
+      const partnerCorrect = Math.random() < (userCorrect ? .74 : .52);
+      const partnerEarned = partnerCorrect ? Math.max(3, Math.round(earned * (.8 + Math.random() * .6))) : 0;
+      state.duo.partnerScore += partnerEarned;
+      state.duo.teamScore += earned + partnerEarned;
+      state.duo.lastEvent = partnerCorrect
+        ? `${state.duo.partnerName} ได้ ${partnerEarned} คะแนน`
+        : `${state.duo.partnerName} พลาดข้อนี้`;
+    }
+
+    function leaderboardRows() {
+      const currentName = state.user?.name || "You";
+      return [
+        { name: currentName, pet: state.pet.name, score: state.progress.score },
+        { name: "Mina", pet: "Arcane Hare", score: Math.max(220, state.duo.partnerScore + 140) },
+        { name: "Beam", pet: "Fox Sage", score: 410 },
+        { name: "Narin", pet: "Tiny Owl", score: 355 },
+        { name: "Ploy", pet: "Blue Buddy", score: 300 }
+      ].sort((a, b) => b.score - a.score);
+    }
+
+    function buildContextSnapshot() {
+      const weak = weakTopic();
+      return {
+        weakTopic: weak,
+        weakTopicName: topicById(weak).name,
+        currentDifficulty: activeDifficulty(),
+        recentAttempts: state.attempts.slice(-10),
+        topicStats: state.progress.topicStats,
+        mode: state.mode
+      };
+    }
+
+    async function generateProblemPack() {
+      if (ui.generating) return;
+      ui.generating = true;
+      render();
+      const context = buildContextSnapshot();
+      let problems = [];
+      const endpoint = state.settings.llmEndpoint.trim();
+      if (endpoint) {
+        if (!isValidEndpoint(endpoint)) {
+          problems = ProblemFactory.makeContextPack(context);
+          showToast("Endpoint ไม่ถูกต้อง เลยใช้โจทย์ local แทน");
+          state.generatedProblems = (state.generatedProblems || []).concat(problems).slice(-80);
+          ui.generating = false;
+          saveState();
+          render();
+          return;
+        }
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              task: "generate_sat_math_problem_pack",
+              count: 8,
+              context
+            })
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const payload = await response.json();
+          problems = ProblemFactory.normalizeExternal(payload.problems || payload.items || payload);
+          if (!problems.length) throw new Error("No valid problems returned");
+          showToast(`รับโจทย์จาก MCP/LLM bridge แล้ว ${problems.length} ข้อ`);
+        } catch (error) {
+          console.warn(error);
+          problems = ProblemFactory.makeContextPack(context);
+          showToast("ยังไม่ได้เชื่อม MCP/LLM endpoint เลยใช้โจทย์ local แทน");
+        }
+      } else {
+        problems = ProblemFactory.makeContextPack(context);
+        showToast("สร้างโจทย์ใหม่ด้วย local context generator");
+      }
+      state.generatedProblems = (state.generatedProblems || []).concat(problems).slice(-80);
+      ui.generating = false;
+      saveState();
+      render();
+    }
+
+    function exportData() {
+      const data = JSON.stringify(state, null, 2);
+      navigator.clipboard?.writeText(data).then(() => {
+        showToast("คัดลอกข้อมูล JSON แล้ว");
+      }).catch(() => {
+        ui.importDraft = data;
+        showToast("คัดลอกอัตโนมัติไม่ได้ แสดง JSON ในช่อง import");
+        render();
+      });
+    }
+
+    function importData() {
+      try {
+        const parsed = JSON.parse(ui.importDraft);
+        state = normalizeState(mergeDeep(defaultState(), parsed));
+        ui.llmEndpointDraft = state.settings.llmEndpoint;
+        ui.selectedPetId = state.pet.id;
+        ui.petNameDraft = state.pet.name;
+        saveState();
+        showToast("นำเข้าข้อมูลสำเร็จ");
+        render();
+      } catch (error) {
+        showToast("JSON ไม่ถูกต้อง");
+      }
+    }
+
+    function resetProgress() {
+      const keepUser = state.user;
+      const keepPet = state.pet;
+      const keepSettings = state.settings;
+      state = defaultState();
+      state.user = keepUser;
+      state.pet = keepPet;
+      state.settings = keepSettings;
+      state.onboarded = Boolean(keepUser);
+      state.placement.done = Boolean(keepUser);
+      saveState();
+      ui.currentQuestion = null;
+      ui.feedback = null;
+      showToast("รีเซ็ตคะแนนและประวัติแล้ว");
+      render();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      if (ui.screen === "auth") {
+        app.innerHTML = renderAuth();
+        return;
+      }
+      if (ui.screen === "onboarding") {
+        app.innerHTML = renderOnboarding();
+        return;
+      }
+      if (ui.screen === "placement") {
+        if (!ui.currentQuestion) {
+          ui.currentQuestion = pickQuestion({ difficulty: "easy", topic: "algebra" });
+          ui.timerStartedAt = Date.now();
+        }
+        app.innerHTML = renderPlacement();
+        return;
+      }
+      app.innerHTML = renderShell();
+    }
+
+    function renderAuth() {
+      const isLogin = ui.authMode === "login";
+      return `
+        <main class="auth-screen">
+          <div class="auth-layout">
+            <section class="auth-panel panel">
+              <div class="brand-row">
+                <div class="brand-mark">E</div>
+                <div class="brand-copy">
+                  <h1>EduPet</h1>
+                  <p>SAT Math Practice</p>
+                </div>
+              </div>
+              <div>
+                <h2 class="auth-title">ฝึก SAT Math ให้ Pet โตไปพร้อมกับคะแนน</h2>
+                <p class="auth-subtitle">ระบบโจทย์ Adaptive, Solo/Duo Mode, Dashboard และ Virtual Pet สำหรับนักเรียนมัธยมที่เตรียมสอบ SAT</p>
+              </div>
+              <div class="segmented" aria-label="auth mode">
+                <button type="button" class="${isLogin ? "active" : ""}" data-action="auth-mode" data-mode="login">Log in</button>
+                <button type="button" class="${!isLogin ? "active" : ""}" data-action="auth-mode" data-mode="register">Register</button>
+              </div>
+              <form class="form-grid" data-form="auth">
+                <div class="field">
+                  <label for="authEmail">Email</label>
+                  <input id="authEmail" class="input" name="email" type="email" autocomplete="email" value="student@edupet.app" required>
+                </div>
+                ${!isLogin ? `
+                  <div class="field">
+                    <label for="authName">Display name</label>
+                    <input id="authName" class="input" name="name" type="text" autocomplete="name" value="SAT Learner" required>
+                  </div>
+                ` : ""}
+                <div class="field">
+                  <label for="authPassword">Password</label>
+                  <input id="authPassword" class="input" name="password" type="password" autocomplete="${isLogin ? "current-password" : "new-password"}" value="edupet2026" required>
+                </div>
+                <button class="primary-btn" type="submit">${isLogin ? "เข้าสู่ระบบ" : "สร้างบัญชี"}</button>
+              </form>
+            </section>
+            <section class="auth-preview panel">
+              <div class="preview-strip">
+                <div class="mini-stat"><strong>84</strong><span>โจทย์เริ่มต้น</span></div>
+                <div class="mini-stat"><strong>4</strong><span>SAT Math Parts</span></div>
+                <div class="mini-stat"><strong>2</strong><span>Solo / Duo</span></div>
+              </div>
+              <div class="preview-stage">
+                <div class="practice-sample">
+                  <p class="kicker">Today Practice</p>
+                  <p class="sample-question">If 4x + 7 = 31, what is x?</p>
+                  <div class="sample-options">
+                    <span>A. 5</span>
+                    <span>B. 6</span>
+                    <span>C. 7</span>
+                    <span>D. 8</span>
+                  </div>
+                </div>
+                <img class="preview-pet" src="${petFamilyById("blue").forms[2].src}" alt="EduPet prime pet">
+              </div>
+            </section>
+          </div>
+        </main>
+      `;
+    }
+
+    function renderOnboarding() {
+      const selected = petFamilyById(ui.selectedPetId);
+      const preview = selected.forms[0];
+      return `
+        <main class="onboarding-screen">
+          <section class="page">
+            <div class="page-header">
+              <div>
+                <h2>เลือกสาย Pet คู่ใจ</h2>
+                <p>เลือก 1 จาก 4 สายพันธุ์ แล้ว Pet จะวิวัฒนาการเป็น 3 ร่างตามคะแนน</p>
+              </div>
+              <button class="ghost-btn" type="button" data-action="logout">ออกจากระบบ</button>
+            </div>
+            <div class="grid two">
+              <div class="pet-gallery pet-family-gallery">
+                ${PET_FAMILIES.map((family) => `
+                  <button type="button" class="pet-card family-card ${family.id === ui.selectedPetId ? "active" : ""}" style="--pet-theme:${family.theme};--pet-accent:${family.accent}" data-action="choose-pet" data-pet="${family.id}">
+                    <div class="evolution-strip">
+                      ${family.forms.map((form) => `
+                        <img src="${form.src}" alt="${escapeHTML(form.name)}">
+                      `).join("")}
+                    </div>
+                    <span>
+                      <strong>${escapeHTML(family.name)}</strong>
+                      <p>${escapeHTML(family.role)} · Kid → Grown → Prime</p>
+                    </span>
+                  </button>
+                `).join("")}
+              </div>
+              <div class="settings-panel family-preview" style="--pet-theme:${selected.theme};--pet-accent:${selected.accent}">
+                <div class="pet-stage">
+                  <span class="stage-badge">${escapeHTML(selected.name)} · Kid</span>
+                  <img class="pet-image stage-1" src="${preview.src}" alt="${escapeHTML(preview.name)}">
+                </div>
+                <div class="evolution-road" style="margin-top:16px">
+                  ${selected.forms.map((form) => `
+                    <div class="evolution-step ${form.level === 1 ? "active" : ""}">
+                      <img src="${form.src}" alt="${escapeHTML(form.name)}">
+                      <strong>${form.title}</strong>
+                      <small>${stageRangeLabel(form.level)}</small>
+                    </div>
+                  `).join("")}
+                </div>
+                <div class="form-grid" style="margin-top:16px">
+                  <div class="field">
+                    <label for="petName">Pet name</label>
+                    <input id="petName" class="input" data-input="pet-name" value="${escapeHTML(ui.petNameDraft)}" maxlength="24">
+                  </div>
+                  <div class="segmented">
+                    <button type="button" class="${state.mode === "solo" ? "active" : ""}" data-action="set-mode" data-mode="solo">Solo</button>
+                    <button type="button" class="${state.mode === "duo" ? "active" : ""}" data-action="set-mode" data-mode="duo">Duo</button>
+                  </div>
+                  <button class="primary-btn" type="button" data-action="complete-onboarding">เริ่ม Placement</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    function renderPlacement() {
+      return `
+        <main class="placement-screen">
+          <section class="page">
+            <div class="page-header">
+              <div>
+                <h2>Placement ${Math.min(state.placement.answered + 1, 5)} / 5</h2>
+                <p>ระบบจะตั้งระดับเริ่มต้นจากผลตอบช่วงแรก</p>
+              </div>
+              <span class="mode-pill">${DIFFICULTY_LABELS[state.progress.currentDifficulty]}</span>
+            </div>
+            ${renderQuestionArea(true)}
+          </section>
+        </main>
+      `;
+    }
+
+    function renderShell() {
+      const currentPet = petFormForScore();
+      return `
+        <div class="shell">
+          <header class="topbar">
+            <div class="topbar-brand">
+              <div class="brand-mark">E</div>
+              <div class="brand-copy">
+                <h2>EduPet</h2>
+                <p>${escapeHTML(state.pet.name)} is learning</p>
+              </div>
+            </div>
+            <nav class="nav" aria-label="main">
+              ${[
+                ["home", "Home"],
+                ["practice", "Practice"],
+                ["dashboard", "Dashboard"],
+                ["pet", "Pet"],
+                ["duo", "Duo"],
+                ["leaderboard", "Leaderboard"],
+                ["settings", "Settings"]
+              ].map(([tab, label]) => `<button type="button" class="${ui.tab === tab ? "active" : ""}" data-action="nav" data-tab="${tab}">${label}</button>`).join("")}
+            </nav>
+            <div class="topbar-actions">
+              <div class="user-pill">
+                <img src="${currentPet.form.src}" alt="">
+                <span>${escapeHTML(state.user?.name || "Learner")}</span>
+              </div>
+              <button class="ghost-btn hide-mobile" type="button" data-action="logout">Log out</button>
+            </div>
+          </header>
+          ${renderTab()}
+        </div>
+      `;
+    }
+
+    function renderTab() {
+      if (ui.tab === "practice") return renderPractice();
+      if (ui.tab === "dashboard") return renderDashboard();
+      if (ui.tab === "pet") return renderPetPage();
+      if (ui.tab === "duo") return renderDuoPage();
+      if (ui.tab === "leaderboard") return renderLeaderboard();
+      if (ui.tab === "settings") return renderSettings();
+      return renderHome();
+    }
+
+    function renderHome() {
+      updateDailyPractice();
+      const pet = petFormForScore();
+      const stage = nextStageInfo(state.progress.score);
+      const accuracy = pct(state.progress.totalCorrect, state.progress.totalAnswered);
+      const difficulty = activeDifficulty();
+      return `
+        <main class="page">
+          <section class="home-hero" style="--pet-theme:${pet.family.theme};--pet-accent:${pet.family.accent}">
+            <div class="hero-copy">
+              <p class="kicker">Current Mode: ${state.mode.toUpperCase()}</p>
+              <h2>${escapeHTML(state.pet.name)}<br>${pet.family.name} ${stage.current.name}</h2>
+              <p>คะแนนสะสม ${state.progress.score} แต้ม โหมดข้อสอบตอนนี้ ${DIFFICULTY_LABELS[difficulty]} และหัวข้อที่ควรเสริมคือ ${topicById(weakTopic()).name}</p>
+              <div class="progress-block">
+                <div class="progress-meta">
+                  <span>${stage.current.name}</span>
+                  <span>${stage.next ? `เหลือ ${stage.remaining} แต้มถึง ${stage.next.name}` : "Max stage"}</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="--value:${stage.percent}%"></div></div>
+              </div>
+              <div class="hero-actions">
+                <button class="primary-btn" type="button" data-action="nav" data-tab="practice">เริ่มทำโจทย์</button>
+                <button class="secondary-btn" type="button" data-action="generate-pack">${ui.generating ? "กำลังสร้าง..." : "สร้างชุดโจทย์ตามบริบท"}</button>
+              </div>
+              ${renderDifficultySelector("hero")}
+            </div>
+            <div class="pet-stage">
+              <span class="stage-badge">${pet.family.name} · ${stage.current.name}</span>
+              <img class="pet-image stage-${stage.current.level}" src="${pet.form.src}" alt="${escapeHTML(pet.form.name)}">
+            </div>
+          </section>
+          <section class="grid four" style="margin-top:16px">
+            <div class="stat-card"><span>คะแนนรวม</span><strong>${state.progress.score}</strong></div>
+            <div class="stat-card"><span>Accuracy</span><strong>${accuracy}%</strong></div>
+            <div class="stat-card"><span>Streak</span><strong>${state.progress.streakDays} วัน</strong></div>
+            <div class="stat-card"><span>วันนี้</span><strong>${state.progress.dailyCount} ข้อ</strong></div>
+          </section>
+          <section class="grid two" style="margin-top:16px">
+            <div class="grid">
+              ${renderTopicCards()}
+            </div>
+            <div class="mode-grid">
+              ${renderModeCards()}
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    function renderTopicCards() {
+      return TOPICS.map((topic) => {
+        const stat = state.progress.topicStats[topic.id] || { attempted: 0, correct: 0, score: 0 };
+        const accuracy = pct(stat.correct, stat.attempted);
+        return `
+          <article class="topic-card" style="--topic-color:${topic.color}">
+            <div class="topic-top">
+              <strong>${topic.name}</strong>
+              <span class="topic-pill">${stat.correct}/${stat.attempted}</span>
+            </div>
+            <div class="bar"><span style="--value:${accuracy}%"></span></div>
+            <p style="margin:10px 0 0;color:var(--muted);font-weight:800">${accuracy}% accuracy · ${stat.score} คะแนน</p>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderModeCards() {
+      return `
+        <article class="mode-card ${state.mode === "solo" ? "active" : ""}">
+          <div>
+            <span class="mode-pill">Solo</span>
+            <h3>ทำคนเดียว</h3>
+            <p>โฟกัสความเร็ว ความแม่น และ adaptive difficulty ส่วนตัว</p>
+          </div>
+          <button class="primary-btn" type="button" data-action="set-mode" data-mode="solo">เลือก Solo</button>
+        </article>
+        <article class="mode-card ${state.mode === "duo" ? "active" : ""}">
+          <div>
+            <span class="mode-pill">Duo</span>
+            <h3>ทำคู่</h3>
+            <p>เก็บ team score กับคู่ซ้อมจำลอง พร้อม leaderboard ภายในเครื่อง</p>
+          </div>
+          <button class="primary-btn" type="button" data-action="set-mode" data-mode="duo">เลือก Duo</button>
+        </article>
+      `;
+    }
+
+    function renderDifficultySelector(variant = "") {
+      const active = activeDifficulty();
+      const copy = {
+        easy: "พื้นฐาน แน่นเร็ว",
+        medium: "สมดุลเหมือนซ้อมจริง",
+        hard: "ท้าทาย เก็บแต้มสูง"
+      };
+      return `
+        <div class="difficulty-switch ${variant}">
+          ${DIFFICULTIES.map((difficulty) => `
+            <button type="button" class="difficulty-button ${difficulty} ${active === difficulty ? "active" : ""}" data-action="set-difficulty" data-difficulty="${difficulty}">
+              <strong>${DIFFICULTY_LABELS[difficulty]}</strong>
+              <span>${copy[difficulty]} · +${SCORE_BY_DIFFICULTY[difficulty]} pts</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderPractice() {
+      if (!ui.currentQuestion || ui.feedback) {
+        if (!ui.currentQuestion) {
+          window.setTimeout(() => startQuestion(), 0);
+        }
+      }
+      const difficulty = activeDifficulty();
+      return `
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <h2>Practice</h2>
+              <p>${state.mode === "duo" ? `Duo Code ${state.duo.code} · ${escapeHTML(state.duo.partnerName)}` : "Solo session"} · ${DIFFICULTY_LABELS[difficulty]} Mode</p>
+            </div>
+            <button class="secondary-btn" type="button" data-action="generate-pack">${ui.generating ? "กำลังสร้าง..." : "เพิ่มโจทย์ตามบริบท"}</button>
+          </div>
+          <section class="practice-command">
+            <div>
+              <p class="kicker">Exam Mode</p>
+              <h3>เลือกความยากก่อนลุย</h3>
+              <p style="margin:8px 0 0">โหมดที่เลือกจะล็อกระดับโจทย์ทันที เพื่อซ้อม Easy, Medium หรือ Hard แบบตรงเป้า</p>
+            </div>
+            ${renderDifficultySelector()}
+          </section>
+          ${ui.currentQuestion ? renderQuestionArea(false) : `<div class="empty">Preparing next question...</div>`}
+        </main>
+      `;
+    }
+
+    function renderQuestionArea(isPlacement) {
+      const question = ui.currentQuestion;
+      const topic = topicById(question.topic);
+      const feedback = ui.feedback;
+      const selected = question.type === "mc" ? ui.selectedChoice : ui.answerDraft;
+      const pet = petFormForScore();
+      return `
+        <div class="question-layout">
+          <section class="question-panel">
+            <div class="question-meta">
+              <div class="question-meta-left">
+                <span class="topic-pill" style="--topic-color:${topic.color}">${topic.name}</span>
+                <span class="difficulty-pill ${question.difficulty}">${DIFFICULTY_LABELS[question.difficulty]}</span>
+                <span class="mode-pill">${question.type === "grid" ? "Grid-in" : "Multiple Choice"}</span>
+              </div>
+              <span class="timer" id="timerValue">00:00</span>
+            </div>
+            <p class="question-stem">${escapeHTML(question.stem)}</p>
+            ${question.type === "mc" ? renderChoices(question, feedback) : renderGridAnswer(feedback)}
+            ${feedback ? renderFeedback(question, feedback) : ""}
+            <div class="action-row">
+              ${feedback
+                ? `<button class="primary-btn" type="button" data-action="next-question">${isPlacement && state.placement.answered >= 5 ? "ดูผล Placement" : "ข้อถัดไป"}</button>`
+                : `<button class="primary-btn" type="button" data-action="submit-answer">ส่งคำตอบ</button>
+                   <button class="ghost-btn" type="button" data-action="skip-question">ข้าม</button>`
+              }
+            </div>
+          </section>
+          <aside class="side-panel">
+            <div class="practice-pet" style="--pet-theme:${pet.family.theme};--pet-accent:${pet.family.accent}">
+              <img src="${pet.form.src}" alt="${escapeHTML(pet.form.name)}">
+            </div>
+            <div class="stat-card">
+              <span>${state.mode === "duo" ? "Team Score" : "Pet Food"}</span>
+              <strong>${state.mode === "duo" ? state.duo.teamScore : state.progress.score}</strong>
+            </div>
+            <div class="stat-card">
+              <span>Current Accuracy</span>
+              <strong>${pct(state.progress.totalCorrect, state.progress.totalAnswered)}%</strong>
+            </div>
+            ${state.mode === "duo" ? `<div class="notice">${escapeHTML(state.duo.lastEvent)}</div>` : ""}
+          </aside>
+        </div>
+      `;
+    }
+
+    function renderChoices(question, feedback) {
+      return `
+        <div class="choice-grid">
+          ${question.choices.map((choice) => {
+            const isSelected = ui.selectedChoice === choice.value;
+            const isCorrect = feedback && choice.value === question.answer;
+            const isWrong = feedback && isSelected && choice.value !== question.answer;
+            return `
+              <button type="button" class="choice ${isSelected ? "selected" : ""} ${isCorrect ? "correct" : ""} ${isWrong ? "wrong" : ""}" data-action="choose-answer" data-value="${escapeHTML(choice.value)}" ${feedback ? "disabled" : ""}>
+                <span class="choice-letter">${choice.label}</span>
+                <span>${escapeHTML(choice.text)}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderGridAnswer(feedback) {
+      return `
+        <div class="grid-answer">
+          <input class="input" data-input="grid-answer" value="${escapeHTML(ui.answerDraft)}" inputmode="decimal" placeholder="0-9999 หรือทศนิยมไม่เกิน 4 ตำแหน่ง" ${feedback ? "disabled" : ""}>
+          <span class="mode-pill">Grid-in</span>
+        </div>
+      `;
+    }
+
+    function renderFeedback(question, feedback) {
+      return `
+        <div class="feedback ${feedback.correct ? "correct" : "wrong"}">
+          <strong>${feedback.correct ? `ถูกต้อง +${feedback.earned} คะแนน` : `ยังไม่ถูก · คำตอบคือ ${escapeHTML(question.answer)}`}</strong>
+          <div>${escapeHTML(feedback.message || question.explanation)}</div>
+          <div style="margin-top:8px;color:var(--muted);font-weight:850">เวลา ${formatSeconds(feedback.elapsed)}</div>
+        </div>
+      `;
+    }
+
+    function renderDashboard() {
+      const generated = state.generatedProblems?.length || 0;
+      return `
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <h2>Dashboard</h2>
+              <p>ภาพรวมคะแนน ความแม่นยำ และหัวข้อที่ควรซ้อมเพิ่ม</p>
+            </div>
+            <button class="primary-btn" type="button" data-action="generate-pack">${ui.generating ? "กำลังสร้าง..." : "สร้างชุดโจทย์ใหม่"}</button>
+          </div>
+          <section class="grid four">
+            <div class="stat-card"><span>Total Answered</span><strong>${state.progress.totalAnswered}</strong></div>
+            <div class="stat-card"><span>Total Correct</span><strong>${state.progress.totalCorrect}</strong></div>
+            <div class="stat-card"><span>Generated Bank</span><strong>${generated}</strong></div>
+            <div class="stat-card"><span>Weakest Topic</span><strong style="font-size:1.15rem">${topicById(weakTopic()).name}</strong></div>
+          </section>
+          <section class="grid two" style="margin-top:16px">
+            <div class="grid">${renderTopicCards()}</div>
+            <div class="settings-panel">
+              <h3>Recent Attempts</h3>
+              <div class="leader-list" style="margin-top:14px">
+                ${state.attempts.slice(-8).reverse().map((attempt, index) => `
+                  <div class="leader-row">
+                    <span class="rank">${index + 1}</span>
+                    <span>
+                      <strong>${topicById(attempt.topic).name} · ${DIFFICULTY_LABELS[attempt.difficulty]}</strong>
+                      <span>${attempt.correct ? "Correct" : `Expected ${escapeHTML(attempt.expected)}`} · ${formatSeconds(attempt.elapsed)}</span>
+                    </span>
+                    <strong>${attempt.earned}</strong>
+                  </div>
+                `).join("") || `<div class="empty">ยังไม่มีประวัติการทำโจทย์</div>`}
+              </div>
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    function renderPetPage() {
+      const stage = nextStageInfo(state.progress.score);
+      const pet = petFormForScore();
+      return `
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <h2>Pet Room</h2>
+              <p>${escapeHTML(state.pet.name)} · ${pet.family.name} · ${stage.current.name}</p>
+            </div>
+            <button class="secondary-btn" type="button" data-action="feed-pet">ให้อาหาร + ทดลอง Animation</button>
+          </div>
+          <section class="grid two">
+            <div class="home-hero" style="min-height:520px;--pet-theme:${pet.family.theme};--pet-accent:${pet.family.accent}">
+              <div class="hero-copy">
+                <p class="kicker">Virtual Pet System</p>
+                <h2>${escapeHTML(state.pet.name)}<br>${pet.family.name}</h2>
+                <p>สายนี้มี 3 ร่างเท่านั้น: Kid, Grown และ Prime เมื่อทำคะแนนถึงเกณฑ์ รูป Pet จะเลื่อนร่างอัตโนมัติ</p>
+                <div class="progress-block">
+                  <div class="progress-meta">
+                    <span>${stage.current.name}</span>
+                    <span>${stage.next ? `${stage.remaining} แต้มถึง ${stage.next.name}` : "Max stage"}</span>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="--value:${stage.percent}%"></div></div>
+                </div>
+                <div class="evolution-road" style="margin-top:16px">
+                  ${pet.family.forms.map((form) => `
+                    <div class="evolution-step ${form.level === stage.current.level ? "active" : ""} ${form.level < stage.current.level ? "unlocked" : ""}">
+                      <img src="${form.src}" alt="${escapeHTML(form.name)}">
+                      <strong>${form.title}</strong>
+                      <small>${stageRangeLabel(form.level)}</small>
+                    </div>
+                  `).join("")}
+                </div>
+                <div class="field" style="margin-top:16px">
+                  <label for="renamePet">Pet name</label>
+                  <input id="renamePet" class="input" data-input="rename-pet" value="${escapeHTML(state.pet.name)}" maxlength="24">
+                </div>
+              </div>
+              <div class="pet-stage">
+                <span class="stage-badge">${pet.family.name} · ${stage.current.name}</span>
+                <img class="pet-image stage-${stage.current.level}" src="${pet.form.src}" alt="${escapeHTML(pet.form.name)}">
+              </div>
+            </div>
+            <div class="pet-gallery pet-family-gallery">
+              ${PET_FAMILIES.map((family) => `
+                <button type="button" class="pet-card family-card ${family.id === state.pet.id ? "active" : ""}" style="--pet-theme:${family.theme};--pet-accent:${family.accent}" data-action="switch-pet" data-pet="${family.id}">
+                  <div class="evolution-strip">
+                    ${family.forms.map((form) => `
+                      <img src="${form.src}" alt="${escapeHTML(form.name)}">
+                    `).join("")}
+                  </div>
+                  <span>
+                    <strong>${escapeHTML(family.name)}</strong>
+                    <p>${escapeHTML(family.role)} · 3 forms</p>
+                  </span>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    function renderDuoPage() {
+      return `
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <h2>Duo Mode</h2>
+              <p>โหมดทำคู่สำหรับซ้อมแบบ team score ภายในเครื่อง</p>
+            </div>
+            <button class="primary-btn" type="button" data-action="set-mode" data-mode="duo">ใช้ Duo</button>
+          </div>
+          <section class="grid two">
+            <div class="settings-panel">
+              <h3>Pair Session</h3>
+              <div class="grid three" style="margin-top:16px">
+                <div class="stat-card"><span>Duo Code</span><strong style="font-size:1.35rem">${state.duo.code}</strong></div>
+                <div class="stat-card"><span>Team Score</span><strong>${state.duo.teamScore}</strong></div>
+                <div class="stat-card"><span>Partner Score</span><strong>${state.duo.partnerScore}</strong></div>
+              </div>
+              <div class="form-grid" style="margin-top:16px">
+                <div class="field">
+                  <label for="duoName">Partner name</label>
+                  <input id="duoName" class="input" data-input="duo-name" value="${escapeHTML(ui.duoNameDraft)}" maxlength="24">
+                </div>
+                <div class="action-row">
+                  <button class="secondary-btn" type="button" data-action="new-duo-code">สร้าง Code ใหม่</button>
+                  <button class="primary-btn" type="button" data-action="nav" data-tab="practice">เริ่ม Duo Practice</button>
+                </div>
+              </div>
+            </div>
+            <div class="mode-grid">
+              ${renderModeCards()}
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    function renderLeaderboard() {
+      return `
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <h2>Leaderboard</h2>
+              <p>คะแนนตัวอย่างสำหรับการนำเสนอและทดสอบ UI</p>
+            </div>
+          </div>
+          <section class="leader-card">
+            <div class="leader-list">
+              ${leaderboardRows().map((row, index) => `
+                <div class="leader-row">
+                  <span class="rank">${index + 1}</span>
+                  <span>
+                    <strong>${escapeHTML(row.name)}</strong>
+                    <span>${escapeHTML(row.pet)}</span>
+                  </span>
+                  <strong>${row.score}</strong>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    function renderSettings() {
+      return `
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <h2>Settings</h2>
+              <p>ตั้งค่า MCP/LLM bridge, ข้อมูล localStorage และสถานะ demo</p>
+            </div>
+          </div>
+          <section class="settings-grid">
+            <div class="settings-panel">
+              <h3>MCP/LLM Bridge</h3>
+              <p style="margin-top:8px">หน้าเว็บจะเรียก endpoint ฝั่ง backend เท่านั้น คีย์ LLM ต้องไม่อยู่ในไฟล์ HTML หรือ localStorage</p>
+              <div class="notice" style="margin-top:14px">คีย์ที่เคยส่งในแชตควรถูก revoke/rotate ก่อนใช้งานจริง แล้วเก็บใน environment variable ของ server</div>
+              <div class="form-grid" style="margin-top:16px">
+                <div class="field">
+                  <label for="llmEndpoint">Bridge endpoint</label>
+                  <input id="llmEndpoint" class="input" data-input="llm-endpoint" value="${escapeHTML(ui.llmEndpointDraft)}" placeholder="http://localhost:8787/api/problem-pack">
+                  <p style="margin:0;color:var(--muted);font-size:.84rem;line-height:1.45">ใส่ URL ของ bridge server เท่านั้น เช่น http://localhost:8787/api/problem-pack ห้ามใส่ API key</p>
+                </div>
+                <button class="primary-btn" type="button" data-action="save-settings">บันทึก Endpoint</button>
+                <button class="secondary-btn" type="button" data-action="generate-pack">${ui.generating ? "กำลังสร้าง..." : "ทดสอบสร้างโจทย์"}</button>
+              </div>
+            </div>
+            <div class="settings-panel">
+              <h3>Data</h3>
+              <div class="action-row">
+                <button class="secondary-btn" type="button" data-action="export-data">Export JSON</button>
+                <button class="danger-btn" type="button" data-action="reset-progress">Reset Progress</button>
+              </div>
+              <div class="field" style="margin-top:16px">
+                <label for="importData">Import JSON</label>
+                <textarea id="importData" class="textarea" data-input="import-data">${escapeHTML(ui.importDraft)}</textarea>
+              </div>
+              <button class="primary-btn" type="button" data-action="import-data" style="margin-top:10px">Import</button>
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    async function handleAction(target) {
+      const action = target.dataset.action;
+      if (!action) return;
+      if (action === "auth-mode") {
+        ui.authMode = target.dataset.mode;
+        render();
+      }
+      if (action === "logout") {
+        state.user = null;
+        saveState();
+        ui.screen = "auth";
+        render();
+      }
+      if (action === "choose-pet") {
+        ui.selectedPetId = target.dataset.pet;
+        render();
+      }
+      if (action === "switch-pet") {
+        state.pet.id = target.dataset.pet;
+        saveState();
+        render();
+      }
+      if (action === "complete-onboarding") {
+        state.pet.id = ui.selectedPetId;
+        state.pet.name = ui.petNameDraft.trim() || "Nova";
+        state.placement = { done: false, answered: 0, correct: 0 };
+        saveState();
+        ui.screen = "placement";
+        ui.currentQuestion = null;
+        ui.feedback = null;
+        render();
+      }
+      if (action === "set-mode") {
+        state.mode = target.dataset.mode;
+        saveState();
+        showToast(`Mode: ${state.mode.toUpperCase()}`);
+        render();
+      }
+      if (action === "set-difficulty") {
+        const difficulty = target.dataset.difficulty;
+        if (!DIFFICULTIES.includes(difficulty)) return;
+        state.progress.difficultyMode = difficulty;
+        state.progress.currentDifficulty = difficulty;
+        state.progress.correctRun = 0;
+        state.progress.wrongRun = 0;
+        ui.currentQuestion = null;
+        ui.feedback = null;
+        saveState();
+        showToast(`Exam Mode: ${DIFFICULTY_LABELS[difficulty]}`);
+        if (ui.tab === "practice") {
+          startQuestion({ difficulty });
+        } else {
+          render();
+        }
+      }
+      if (action === "nav") {
+        ui.tab = target.dataset.tab;
+        if (ui.tab !== "practice") {
+          ui.currentQuestion = null;
+          ui.feedback = null;
+        }
+        render();
+      }
+      if (action === "choose-answer") {
+        ui.selectedChoice = target.dataset.value;
+        render();
+      }
+      if (action === "submit-answer") {
+        submitCurrentAnswer();
+      }
+      if (action === "skip-question") {
+        ui.feedback = {
+          correct: false,
+          empty: true,
+          message: `ข้ามแล้ว · คำตอบคือ ${ui.currentQuestion.answer}`,
+          elapsed: Math.max(1, Math.round((Date.now() - ui.timerStartedAt) / 1000)),
+          earned: 0
+        };
+        recordAttempt(ui.currentQuestion, "", false, ui.feedback.elapsed, 0);
+        saveState();
+        render();
+      }
+      if (action === "next-question") {
+        nextQuestion();
+      }
+      if (action === "generate-pack") {
+        if (ui.tab === "settings" && ui.llmEndpointDraft.trim() !== state.settings.llmEndpoint.trim()) {
+          if (!saveBridgeEndpointFromDraft()) return;
+        }
+        await generateProblemPack();
+      }
+      if (action === "save-settings") {
+        if (!saveBridgeEndpointFromDraft()) return;
+        showToast("บันทึก endpoint แล้ว");
+        render();
+      }
+      if (action === "export-data") {
+        exportData();
+      }
+      if (action === "import-data") {
+        importData();
+      }
+      if (action === "reset-progress") {
+        resetProgress();
+      }
+      if (action === "new-duo-code") {
+        state.duo.code = makeDuoCode();
+        saveState();
+        showToast("สร้าง Duo Code ใหม่แล้ว");
+        render();
+      }
+      if (action === "feed-pet") {
+        state.progress.score += 1;
+        saveState();
+        showToast("+1 food");
+        render();
+      }
+    }
+
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest("[data-action]");
+      if (!target) return;
+      event.preventDefault();
+      handleAction(target);
+    });
+
+    document.addEventListener("submit", (event) => {
+      const form = event.target.closest("[data-form='auth']");
+      if (!form) return;
+      event.preventDefault();
+      const data = new FormData(form);
+      const email = String(data.get("email") || "").trim();
+      const name = String(data.get("name") || "").trim() || email.split("@")[0] || "SAT Learner";
+      if (!email) {
+        showToast("กรอก Email ก่อน");
+        return;
+      }
+      state.user = { email, name, createdAt: state.user?.createdAt || new Date().toISOString() };
+      saveState();
+      ui.screen = state.onboarded ? "shell" : "onboarding";
+      render();
+    });
+
+    document.addEventListener("input", (event) => {
+      const input = event.target;
+      const kind = input.dataset.input;
+      if (!kind) return;
+      if (kind === "pet-name") ui.petNameDraft = input.value;
+      if (kind === "grid-answer") ui.answerDraft = input.value;
+      if (kind === "rename-pet") {
+        state.pet.name = input.value.trim() || "Nova";
+        saveState();
+      }
+      if (kind === "llm-endpoint") ui.llmEndpointDraft = input.value;
+      if (kind === "duo-name") {
+        ui.duoNameDraft = input.value;
+        state.duo.partnerName = input.value.trim() || "Mina";
+        saveState();
+      }
+      if (kind === "import-data") ui.importDraft = input.value;
+    });
+
+    window.setInterval(() => {
+      if (!ui.timerStartedAt || ui.feedback) return;
+      const timer = document.getElementById("timerValue");
+      if (!timer) return;
+      const seconds = Math.max(0, Math.round((Date.now() - ui.timerStartedAt) / 1000));
+      timer.textContent = formatSeconds(seconds);
+    }, 500);
+
+    render();
+  </script>
+</body>
+</html>
